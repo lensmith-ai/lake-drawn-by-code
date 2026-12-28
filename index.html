@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>A lake drawn by code</title><link rel="stylesheet" href="lake.css"><script src="lake.js" defer></script></head>
+<body><header class="lk-bar"><a class="lk-back" href="https://lensmith.ai/">Lensmith</a><a class="lk-back" href="https://lensmith.ai/library/e/lake-drawn-by-code/">How it was made</a></header><div class="lk-stage" id="world">
+<canvas class="still" role="img" aria-label="A log cabin with lit windows on a mountain lake, with pine forest and snow peaks, drawn by code."></canvas><canvas class="live" aria-hidden="true"></canvas>
+<button type="button" class="lk-hide" id="hide">Hide controls</button>
+<h1 class="lk-title">A lake drawn by code<span>Your device is drawing this, right now.</span></h1>
+<span class="lk-busy" role="status">Drawing the next view</span>
+<div class="lk-over" id="over">
+<div class="lk-in">
+<div class="lk-top">
+<div class="lk-chips" id="chips" role="group" aria-label="Choose what to change"><button type="button" data-pick="time">time</button><button type="button" data-pick="snow">snow</button><button type="button" data-pick="mist">mist</button><button type="button" data-pick="wind">wind</button><button type="button" data-pick="season">season</button><button type="button" data-pick="seed" aria-label="new valley">valley</button></div>
+<div class="lk-head" id="head" hidden><p id="count"></p><button type="button" id="close" aria-label="Leave the steps">&times;</button></div>
+</div>
+<div class="lk-line"><button type="button" class="lk-step" id="less" aria-label="less">&minus;</button><div class="lk-num" id="num" role="spinbutton" tabindex="0"><span id="code-line"></span><small id="note"></small></div><button type="button" class="lk-step" id="more" aria-label="more">+</button></div>
+<div class="lk-box" id="box"><p id="say" aria-live="polite"></p><div class="lk-v" data-k="time" data-label="Time of day" data-min="0" data-max="24" data-step="0.25" data-unit="hours" data-say="The hour sets how high the sun stands, and with it every color."><div class="lx-used" data-used="time" hidden><code class="lx-real">const a = (<b class="lx-slot"></b> - 6) / 12 * Math.PI, e = Math.sin(a) * 0.72;</code><small class="lx-from">light.js: your number stands where <code>time</code> does</small></div></div><div class="lk-v" data-k="snow" data-label="Snow" data-min="0" data-max="1" data-step="0.1" data-unit="of 1" data-say="More snow turns more spots white: flat ground first, then bough tops."><div class="lx-used" data-used="snow" hidden><code class="lx-real">snow=clamp((<b class="lx-slot"></b>*1.7-g*.9)*2.2,0.,1.)*cap;</code><small class="lx-from">light.glsl: your number stands where <code>uSnow</code> does</small></div></div><div class="lk-v" data-k="mist" data-label="Mist" data-min="0" data-max="1" data-step="0.1" data-unit="of 1" data-say="More mist makes far things fade into the sky sooner."><div class="lx-used" data-used="mist" hidden><code class="lx-real">float haze=1.-exp(-dist*(.00008+.00042*<b class="lx-slot"></b>)*(.35+avg));</code><small class="lx-from">air.glsl: your number stands where <code>uMist</code> does</small></div></div><div class="lk-v" data-k="wind" data-label="Wind" data-min="0" data-max="1" data-step="0.1" data-unit="of 1" data-say="More wind makes the ripples faster and taller."><div class="lx-used" data-used="wind" hidden><code class="lx-real">float t=uClock*(.35+<b class="lx-slot"></b>),k=.35+1.5*<b class="lx-slot"></b>;</code><small class="lx-from">water.glsl: your number stands where <code>uWind</code> does</small></div></div><div class="lk-v" data-k="season" data-label="Season" data-min="0" data-max="1" data-step="0.25" data-unit="of 1" data-say="Each step turns the trees and grass further into autumn."><div class="lx-used" data-used="season" hidden><code class="lx-real">float fall=<b class="lx-slot"></b>*(1.-smoothstep(.1,.6,uSnow));</code><small class="lx-from">light.glsl: your number stands where <code>uSeason</code> does</small></div></div><div class="lk-v" data-k="seed" data-label="Valley number" data-min="1" data-max="999999" data-step="1" data-unit="" data-say="Every tree, stone and ripple comes from this number: a new one is a new valley."><div class="lx-used" data-used="seed" hidden><code class="lx-real">… return float(mx(mx(uint(i.x)*2654435761u^uint(int(<b class="lx-slot"></b>)))^uint(i.y))&gt;&gt;8u)*(1./16777215.);</code><small class="lx-from">noise.glsl (shortened): your number stands where <code>uSeed</code> does</small></div></div><div class="lk-v" data-k="heightLine" data-label="Height line" data-min="0" data-max="1" data-step="0.1" data-unit="of 1" data-say=""><div class="lx-used" data-used="heightLine" hidden><code class="lx-real">float mk=<b class="lx-slot"></b>*<b class="lx-slot"></b>*700.+1.;if(h&gt;0.&amp;&amp;abs(h-mk)&lt;.6+mk*.035)c=vec3(1.,.43,.015);</code><small class="lx-from">relight.glsl: your number stands where <code>uHeightLine</code> does</small></div></div><div class="lk-v" data-k="shadows" data-label="Shadows" data-min="0" data-max="1" data-step="0.1" data-unit="of 1" data-say=""><div class="lx-used" data-used="shadows" hidden><code class="lx-real">return uStage&lt;3.5?mix(1.,s,<b class="lx-slot"></b>):s; …</code><small class="lx-from">light.glsl (shortened): your number stands where <code>uShadows</code> does</small></div></div></div>
+<div class="lk-foot"><button type="button" id="start">Build it</button><button type="button" id="back" hidden>Back</button><button type="button" id="peek" aria-pressed="false">code</button><button type="button" id="reset">reset</button><button type="button" id="next" hidden>Next</button></div>
+<p class="lk-plain" id="plain" hidden>This browser could not use WebGL2, so you see a plain still picture that only the time, the snow and the valley number change.</p>
+</div>
+</div>
+<noscript><p class="lk-noscript">This picture is drawn by a script. With scripts off there is nothing to draw it with.</p></noscript>
+</div>
+<main class="lx-page">
+<section class="lx-facts" aria-labelledby="facts-h">
+<p class="tag tag-experiment">Experiment</p>
+<ul class="chips"><li class="chip"><span class="chip-label">Model: </span><span class="chip-value">none to view (built with claude-sonnet-5-6)</span></li><li class="chip"><span class="chip-label">Cost: </span><span class="chip-value">none to view</span></li></ul>
+<h2 id="facts-h">The facts</h2>
+<ul>
+<li>The lake you see is not a picture file. Your device draws it from rules, even the plain first view.</li>
+<li>No AI runs while you look.</li>
+<li>The whole drawing is about 33 KB of code, packed for download.</li>
+<li>When you leave it alone, it stops drawing after a few seconds.</li>
+</ul>
+<h2>Made with</h2>
+<ul>
+<li>WebGL2, the way a browser talks to your graphics chip. No drawing library and no 3D program.</li>
+<li>Claude (claude-sonnet-5-6) wrote the code, working with Arya.</li>
+</ul>
+<p>A sibling of <a href="https://lensmith.ai/library/p/code-drawn-scenes/">Code-drawn scenes</a>: the same idea, a picture written as code. The lake does not use its engine or any of its code.</p>
+<h2>Credits</h2>
+<ul>
+<li>Value noise with slopes, erosion by slope: <a href="https://iquilezles.org/articles/morenoise/" rel="noopener noreferrer">Inigo Quilez</a>. Method followed, code written here. No licence was found for its code, so none was copied.</li>
+<li>Ray marching a height field: <a href="https://iquilezles.org/articles/terrainmarching/" rel="noopener noreferrer">Inigo Quilez</a>. Method only, no code copied.</li>
+<li>Soft shadows by the closest miss: <a href="https://iquilezles.org/articles/rmshadows/" rel="noopener noreferrer">Inigo Quilez</a>. Method only, no code copied.</li>
+<li>Integer mixing step (fmix32): <a href="https://github.com/aappleby/smhasher" rel="noopener noreferrer">Austin Appleby, MurmurHash3</a>. Public domain (stated in the source file).</li>
+<li>Tone curve constants: <a href="https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/" rel="noopener noreferrer">Krzysztof Narkowicz</a>. CC0 or MIT (stated on the page).</li>
+<li>Octahedral normal packing: <a href="https://jcgt.org/published/0003/02/01/" rel="noopener noreferrer">Cigolle and others</a>. Method only, code written here.</li>
+<li>Dither pattern (interleaved gradient noise): <a href="http://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare" rel="noopener noreferrer">Jorge Jimenez</a>. One-line formula with its published constants.</li>
+</ul>
+</section>
+</main></body></html>
