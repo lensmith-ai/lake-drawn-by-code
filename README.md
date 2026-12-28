@@ -4,6 +4,10 @@ A mountain lake that your own device draws from code. There is no photo, no vide
 
 ![The lake at evening](docs/lake.jpg)
 
+## Why build this?
+
+I wanted to find out if a picture drawn by code can be as detailed as one from an image model, and still run in the browser on any device. This lake is my test. There is no picture file behind it, only code, so you can change one number and watch the whole scene change.
+
 ## Run it
 
 You need Python 3. From the folder that holds this file:

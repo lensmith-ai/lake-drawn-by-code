@@ -78,7 +78,6 @@ body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 var(--san
 /* below the lake */
 .lx-page{max-width:42rem;padding:8px 20px 32px}
 .lx-why,.lx-facts{margin-top:32px}
-.lx-empty{border:1px dashed var(--t-line);border-radius:4px;padding:24px 16px;color:var(--t-ink-2);text-align:center}
 .lx-facts li{margin:8px 0}
 .lx-facts li a{display:inline;min-height:0;min-width:0;padding:0;line-height:inherit}
 .lx-facts .tag{margin-right:4px}

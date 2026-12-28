@@ -844,12 +844,15 @@ window.__stage = stage;
 const of = (k) => meta[k].dataset;
 const PLAIN = { time: null, snow: 'More snow turns more of the picture white.', seed: 'This number moves the trees and the small strokes around.' };
 function flat(plain) {
+const had = over.contains(document.activeElement);
 if (plain && step) go(0);
 box.toggleAttribute('data-flat', plain);
 $('plain').hidden = !plain; $('start').hidden = plain || step > 0; $('peek').hidden = plain;
 for (const c of $('chips').children) c.hidden = plain && !(c.dataset.pick in PLAIN);
 if (plain) { peek = false; if (!(key in PLAIN)) key = chosen = 'time'; }
 show();
+const at = document.activeElement;
+if (had && (!at || at === document.body || at.closest('[hidden]'))) $('chips').querySelector(`[data-pick="${key}"]`).focus({ preventScroll: true });
 }
 const shown = () => (key === 'seed' ? String(values.seed) : num(values[key]));
 function describe() {

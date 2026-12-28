@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>A lake drawn by code</title><link rel="stylesheet" href="lake.css"><script src="lake.js" defer></script></head>
-<body><header class="lk-bar"><a class="lk-back" href="https://lensmith.ai/">Lensmith</a><a class="lk-back" href="https://lensmith.ai/library/e/lake-drawn-by-code/">How it was made</a></header><div class="lk-stage" id="world">
+<body><header class="lk-bar"><a class="lk-back" href="https://lensmith.ai/">Lensmith</a><a class="lk-back" href="https://github.com/lensmith-ai/lake-drawn-by-code">The code</a></header><div class="lk-stage" id="world">
 <canvas class="still" role="img" aria-label="A log cabin with lit windows on a mountain lake, with pine forest and snow peaks, drawn by code."></canvas><canvas class="live" aria-hidden="true"></canvas>
 <button type="button" class="lk-hide" id="hide">Hide controls</button>
 <h1 class="lk-title">A lake drawn by code<span>Your device is drawing this, right now.</span></h1>
@@ -26,6 +26,7 @@
 <h2 id="facts-h">The facts</h2>
 <ul>
 <li>The lake you see is not a picture file. Your device draws it from rules, even the plain first view.</li>
+<li>It needs WebGL2 for the full picture. A device without it shows a plain still picture.</li>
 <li>No AI runs while you look.</li>
 <li>The whole drawing is about {{SIZE}} KB of code, packed for download.</li>
 <li>When you leave it alone, it stops drawing after a few seconds.</li>
