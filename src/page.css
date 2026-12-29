@@ -66,3 +66,5 @@
 .lx-facts li{margin:8px 0}
 .lx-facts li a{display:inline;min-height:0;min-width:0;padding:0;line-height:inherit}
 .lx-facts .tag{margin-right:4px}
+.lx-legal{margin-top:32px;font-size:14px}
+.lx-legal a{display:inline-block;min-height:44px;line-height:44px}

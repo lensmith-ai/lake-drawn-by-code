@@ -67,7 +67,7 @@ export function createHost(scene, send) {
       else if (m.type === 'bench') bench();
       else if (m.type === 'lose') { ext = gl.getExtension('WEBGL_lose_context'); ext.loseContext(); }
       else if (m.type === 'restore') ext?.restoreContext();
-      else if (m.type === 'stop') { stopped = true; sched?.stop(); }
+      else if (m.type === 'stop') { stopped = true; sched?.stop(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); engine = sched = null; }
     },
   };
 }

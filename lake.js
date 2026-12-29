@@ -425,7 +425,7 @@ else if (m.type === 'hidden') { hidden = m.on; if (!hidden) sched?.wake(); }
 else if (m.type === 'bench') bench();
 else if (m.type === 'lose') { ext = gl.getExtension('WEBGL_lose_context'); ext.loseContext(); }
 else if (m.type === 'restore') ext?.restoreContext();
-else if (m.type === 'stop') { stopped = true; sched?.stop(); }
+else if (m.type === 'stop') { stopped = true; sched?.stop(); gl?.getExtension('WEBGL_lose_context')?.loseContext(); engine = sched = null; }
 },
 };
 }
@@ -485,12 +485,23 @@ still(flat.getContext('2d', { willReadFrequently: true }), scene, values, w, h, 
 }
 function showFlat(why) { delete box.dataset.busy; failed = why; drawFlat(); box.dataset.mode = 'still'; box.dataset.why = why; hooks.onMode?.('still', why); }
 const WAITS = [400, 1200, 3000];
-let generation = 0, retry = 0, hello = 0, noThread = false, drop = () => {};
+let generation = 0, retry = 0, hello = 0, noThread = false, gone = false, drop = () => {};
+const newCanvas = () => { const fresh = live.cloneNode(); live.replaceWith(fresh); live = fresh; };
 function restart() {
 drop(); send = null;
-const fresh = live.cloneNode(); live.replaceWith(fresh); live = fresh;
+newCanvas();
 start();
 }
+addEventListener('pagehide', () => {
+gone = true; generation++; clearTimeout(retry); clearTimeout(hello);
+drop(); drop = () => {}; send = null;
+newCanvas(); flat.width = flat.height = 0; box.dataset.mode = 'still';
+});
+addEventListener('pageshow', (e) => {
+if (!e.persisted || !gone) return;
+gone = false; failed = ''; state.tries = 0; drawFlat(true);
+start();
+});
 function leaveThread() { clearTimeout(hello); noThread = true; restart(); }
 function again(wait) {
 clearTimeout(retry);
@@ -519,19 +530,23 @@ else if (m.type === 'fail') { if (m.message) console.warn(m.message); showFlat(m
 else if (m.type === 'bench') hooks.onBench?.(m);
 }
 function start() {
+if (gone) return;
 const init = { type: 'init', values: { ...values }, box: size(), hidden: unseen(), still: wantStill(), opts: { play: hooks.play, clock: hooks.clock, preserve: hooks.preserve, tier: hooks.tier } };
 box.dataset.tries = state.tries; box.dataset.step = 'starting';
 const mine = ++generation, hear = (m) => { if (mine === generation) onMessage(m); };
+let worker = null, off = null;
 try {
 if (noThread || !live.transferControlToOffscreen || !new OffscreenCanvas(1, 1).getContext) throw 0;
-const worker = new Worker(APP);
+worker = new Worker(APP);
 worker.onmessage = (e) => hear(e.data);
 worker.onerror = () => hear({ type: 'fail', why: 'error' });
-const off = live.transferControlToOffscreen();
+off = live.transferControlToOffscreen();
 worker.postMessage({ ...init, canvas: off }, [off]);
 send = (m) => worker.postMessage(m); drop = () => worker.terminate(); state.thread = 'second';
 hello = setTimeout(() => { if (mine === generation) leaveThread(); }, 4000);
 } catch (e) {
+worker?.terminate();
+if (off) newCanvas();
 const host = createHost(scene, hear);
 send = (m) => host.receive(m); drop = () => host.receive({ type: 'stop' }); state.thread = 'page';
 send({ ...init, canvas: live });

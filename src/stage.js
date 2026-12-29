@@ -42,12 +42,25 @@ export function createStage(box, scene, values, hooks = {}) {
   // A browser can refuse WebGL for a moment, or lose it for good (a crashed graphics process). Try again with a
   // fresh canvas and thread, three times at most, before staying with the still.
   const WAITS = [400, 1200, 3000];
-  let generation = 0, retry = 0, hello = 0, noThread = false, drop = () => {};
+  let generation = 0, retry = 0, hello = 0, noThread = false, gone = false, drop = () => {};
+  const newCanvas = () => { const fresh = live.cloneNode(); live.replaceWith(fresh); live = fresh; };
   function restart() {
     drop(); send = null;
-    const fresh = live.cloneNode(); live.replaceWith(fresh); live = fresh;
+    newCanvas();
     start();
   }
+  // Leaving the page, also into the browser's history: the thread, the graphics context and the pictures are let go.
+  // Coming back from history starts again from the values as they were.
+  addEventListener('pagehide', () => {
+    gone = true; generation++; clearTimeout(retry); clearTimeout(hello);
+    drop(); drop = () => {}; send = null;
+    newCanvas(); flat.width = flat.height = 0; box.dataset.mode = 'still';
+  });
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted || !gone) return;
+    gone = false; failed = ''; state.tries = 0; drawFlat(true);
+    start();
+  });
   // Some browsers have the second thread but no WebGL there (seen in WebKit): then draw on the page's own thread.
   function leaveThread() { clearTimeout(hello); noThread = true; restart(); }
   function again(wait) {
@@ -78,21 +91,26 @@ export function createStage(box, scene, values, hooks = {}) {
     else if (m.type === 'bench') hooks.onBench?.(m);
   }
   function start() {
+    if (gone) return;
     const init = { type: 'init', values: { ...values }, box: size(), hidden: unseen(), still: wantStill(), opts: { play: hooks.play, clock: hooks.clock, preserve: hooks.preserve, tier: hooks.tier } };
     box.dataset.tries = state.tries; box.dataset.step = 'starting';
     const mine = ++generation, hear = (m) => { if (mine === generation) onMessage(m); };
     // second thread: nothing the graphics chip does can freeze the page there. Older browsers draw on the page's own thread.
+    let worker = null, off = null;
     try {
       if (noThread || !live.transferControlToOffscreen || !new OffscreenCanvas(1, 1).getContext) throw 0;
-      const worker = new Worker(APP);
+      worker = new Worker(APP);
       worker.onmessage = (e) => hear(e.data);
       worker.onerror = () => hear({ type: 'fail', why: 'error' });
-      const off = live.transferControlToOffscreen();
+      off = live.transferControlToOffscreen();
       worker.postMessage({ ...init, canvas: off }, [off]);
       send = (m) => worker.postMessage(m); drop = () => worker.terminate(); state.thread = 'second';
       // a thread that never answers (blocked, or died silently) is left too
       hello = setTimeout(() => { if (mine === generation) leaveThread(); }, 4000);
     } catch (e) {
+      // a half-started thread is ended here, and a canvas already handed to it cannot be drawn on: take a new one
+      worker?.terminate();
+      if (off) newCanvas();
       const host = createHost(scene, hear);
       send = (m) => host.receive(m); drop = () => host.receive({ type: 'stop' }); state.thread = 'page';
       send({ ...init, canvas: live });
