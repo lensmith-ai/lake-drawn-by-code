@@ -1,0 +1,9 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#1a2036}
+#world{position:fixed;inset:0;overflow:hidden}
+#world canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.live{opacity:0;transition:opacity .7s ease-out}
+#world[data-mode=live] .live{opacity:1}
+#world[data-mode=still] .live{visibility:hidden}
+.busy{position:absolute;left:50%;top:40%;transform:translateX(-50%);padding:5px 12px;border-radius:4px;background:rgba(11,14,19,.82);color:#fff;font:12px/1.4 system-ui,sans-serif;white-space:nowrap;visibility:hidden}
+#world[data-busy] .busy{visibility:visible}
+@media (prefers-reduced-motion:reduce){.live{transition:none}}

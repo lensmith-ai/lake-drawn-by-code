@@ -88,13 +88,14 @@ def credits():
 def main():
     script = bundle('app.js').encode()
     (HERE / 'lake.js').write_bytes(script)
+    (HERE / 'window/lake.js').write_text(bundle('window.js') + '\n')
     (HERE / 'lake.css').write_bytes((SRC / 'app-shell.css').read_bytes() + (SRC / 'page.css').read_bytes())
     page = (SRC / 'page.html').read_text()
     for key, value in {'VALUES': codelines.blocks(SRC), 'SIZE': str(round(len(gzip.compress(script, 9)) / 1000)), 'CREDITS': credits()}.items():
         page = page.replace('{{%s}}' % key, value)
     assert '{{' not in page, 'a slot was left empty'
     (HERE / 'index.html').write_text(page)
-    print('built index.html, lake.js and lake.css')
+    print('built index.html, lake.js, lake.css and window/lake.js')
 
 
 if __name__ == '__main__':

@@ -530,7 +530,7 @@ else if (m.type === 'fail') { if (m.message) console.warn(m.message); showFlat(m
 else if (m.type === 'bench') hooks.onBench?.(m);
 }
 function start() {
-if (gone) return;
+if (gone || send) return;
 const init = { type: 'init', values: { ...values }, box: size(), hidden: unseen(), still: wantStill(), opts: { play: hooks.play, clock: hooks.clock, preserve: hooks.preserve, tier: hooks.tier } };
 box.dataset.tries = state.tries; box.dataset.step = 'starting';
 const mine = ++generation, hear = (m) => { if (mine === generation) onMessage(m); };

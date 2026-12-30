@@ -26,7 +26,7 @@ The source is in `src/`. After a change, build the page again. This needs Python
 python3 build.py
 ```
 
-It writes `index.html`, `lake.js` and `lake.css`. There is no framework, no drawing library and no package file.
+It writes `index.html`, `lake.js`, `lake.css` and `window/lake.js`. There is no framework, no drawing library and no package file.
 
 | File | What it does |
 |---|---|
@@ -35,6 +35,8 @@ It writes `index.html`, `lake.js` and `lake.css`. There is no framework, no draw
 | `src/light.js`, `src/camera.js` | Where the sun or moon is, and where you look from |
 | `src/stage.js`, `host.js`, `scheduler.js` | When to draw, and when to stop |
 | `src/app.js`, `page.html`, `page.css` | The buttons and words on the screen |
+
+`window/` is the same lake without its own buttons, as it runs inside its page on [lensmith.ai](https://lensmith.ai/library/e/lake-drawn-by-code/).
 
 ## What it needs and what it does not do
 
