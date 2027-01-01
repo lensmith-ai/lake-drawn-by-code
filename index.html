@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>A lake drawn by code</title><link rel="stylesheet" href="lake.css"><script src="lake.js" defer></script></head>
-<body><header class="lk-bar"><a class="lk-back" href="https://lensmith.ai/">Lensmith</a><a class="lk-back" href="https://github.com/lensmith-ai/lake-drawn-by-code">The code</a></header><div class="lk-stage" id="world">
+<body><div class="lk-stage" id="world">
 <canvas class="still" role="img" aria-label="A log cabin with lit windows on a mountain lake, with pine forest and snow peaks, drawn by code."></canvas><canvas class="live" aria-hidden="true"></canvas>
 <button type="button" class="lk-hide" id="hide">Hide controls</button>
 <h1 class="lk-title">A lake drawn by code<span>Your device is drawing this, right now.</span></h1>
@@ -21,8 +21,6 @@
 </div>
 <main class="lx-page">
 <section class="lx-facts" aria-labelledby="facts-h">
-<p class="tag tag-experiment">Experiment</p>
-<ul class="chips"><li class="chip"><span class="chip-label">Model: </span><span class="chip-value">none to view (built with claude-sonnet-5-6)</span></li><li class="chip"><span class="chip-label">Cost: </span><span class="chip-value">none to view</span></li></ul>
 <h2 id="facts-h">The facts</h2>
 <ul>
 <li>The lake you see is not a picture file. Your device draws it from rules, even the plain first view.</li>
@@ -36,7 +34,6 @@
 <li>WebGL2, the way a browser talks to your graphics chip. No drawing library and no 3D program.</li>
 <li>Claude (claude-sonnet-5-6) wrote the code, working with Arya.</li>
 </ul>
-<p>A sibling of <a href="https://lensmith.ai/library/p/code-drawn-scenes/">Code-drawn scenes</a>: the same idea, a picture written as code. The lake does not use its engine or any of its code.</p>
 <h2>Credits</h2>
 <ul>
 <li>Value noise with slopes, erosion by slope: <a href="https://iquilezles.org/articles/morenoise/" rel="noopener noreferrer">Inigo Quilez</a>. Method followed, code written here. No licence was found for its code, so none was copied.</li>

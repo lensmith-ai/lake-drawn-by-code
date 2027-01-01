@@ -4,19 +4,21 @@ A mountain lake that your own device draws from code. There is no photo, no vide
 
 ![The lake at evening](docs/lake.jpg)
 
+```
+git clone https://github.com/lensmith-ai/lake-drawn-by-code && python3 lake-drawn-by-code/start.py
+```
+
+On Windows (Command Prompt):
+
+```
+git clone https://github.com/lensmith-ai/lake-drawn-by-code && py lake-drawn-by-code\start.py
+```
+
+It needs git and Python 3.10 or newer, and nothing else. It serves the lake to your own computer only, takes a free port, prints the address and opens your browser. With no browser to open, copy the address into one. Ctrl+C stops it. Any static file server works too.
+
 ## Why build this?
 
 I wanted to find out if a picture drawn by code can be as detailed as one from an image model, and still run in the browser on any device. This lake is my test. There is no picture file behind it, only code, so you can change one number and watch the whole scene change.
-
-## Run it
-
-You need Python 3. From the folder that holds this file:
-
-```
-python3 -m http.server 8000 --bind 127.0.0.1
-```
-
-Then open http://127.0.0.1:8000/ in a browser. Any other static file server works too.
 
 ## Change it
 
@@ -36,7 +38,7 @@ It writes `index.html`, `lake.js`, `lake.css` and `window/lake.js`. There is no 
 | `src/stage.js`, `host.js`, `scheduler.js` | When to draw, and when to stop |
 | `src/app.js`, `page.html`, `page.css` | The buttons and words on the screen |
 
-`window/` is the same lake without its own buttons, as it runs inside its page on [lensmith.ai](https://lensmith.ai/library/e/lake-drawn-by-code/).
+`window/` is the same lake without its own buttons, for a page that holds them.
 
 ## What it needs and what it does not do
 
@@ -51,7 +53,7 @@ Claude (claude-sonnet-5-6), an AI, wrote the code, working with Arya Murthi.
 
 The techniques it learned from are listed in `CREDITS.md`. No code was copied from them unless its licence allows it.
 
-A sibling of [Code-drawn scenes](https://lensmith.ai/library/p/code-drawn-scenes/): the same idea, a picture written as code. It uses none of that project's code.
+This lake comes from [lensmith.ai](https://lensmith.ai/library/e/lake-drawn-by-code/), a sibling of Code-drawn scenes there; it uses none of that project's code.
 
 ## Licence
 
